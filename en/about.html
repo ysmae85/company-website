@@ -3,56 +3,538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>(주)일정 - About Us</title>
-    <!-- 상위 폴더의 공통 CSS 연결 -->
+    <title>About Us | ILJEONG Co., Ltd.</title>
+    <meta name="description" content="Founded in 2006, ILJEONG Co., Ltd. provides engineering, manufacturing, repair, and commissioning for Condenser Tube Cleaning Systems (CTCS), Debris Filters, and GSC Blower Packages.">
+    <meta name="keywords" content="ILJEONG Co., Ltd., About ILJEONG, Company History, ISO 9001, ISO 14001, ISO 45001, CTCS, Debris Filter, GSC Blower PKG">
+
+    <!-- Open Graph (SNS & Search Engine Optimization) -->
+    <!-- <meta property="og:type" content="website">
+    <meta property="og:title" content="About Us | ILJEONG Co., Ltd.">
+    <meta property="og:description" content="Power plant engineering and manufacturing specialist for CTCS, Debris Filters, and GSC Blower Packages.">
+    <meta property="og:image" content="https://www.iljeong-eng.com/og-image.jpg">
+    <meta property="og:url" content="https://www.iljeong-eng.com/en/about.html"> -->
+
+    <!-- Multilingual SEO (hreflang) -->
+    <!-- <link rel="alternate" hreflang="ko" href="https://www.iljeong-eng.com/about.html">
+    <link rel="alternate" hreflang="en" href="https://www.iljeong-eng.com/en/about.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iljeong-eng.com/about.html"> -->
+
     <link rel="stylesheet" href="../style.css">
-    <!-- 상위 폴더의 파비콘 연결 -->
     <link rel="icon" href="../favicon.ico" type="image/x-icon">
     <style>
-        /* en/about.html 전용 스타일 */
-        .ceo-message {
-            background: #f7f9f8;
-            border-left: 4px solid #2e6f40;
-            padding: 20px;
+        .page-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(27, 67, 50, 0.9) 100%);
+            color: #ffffff;
+            padding: 64px 24px;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 8px 0 12px;
+        }
+        .page-banner p {
+            color: #cbd5e1;
+            font-size: 16px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .about-section {
+            margin-bottom: 48px;
+        }
+        .about-section:last-child {
+            margin-bottom: 0;
+        }
+        .about-section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+        .facility-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .info-table th,
+        .info-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .info-table th {
+            width: 32%;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        .philosophy-box {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
             margin-top: 20px;
-            font-style: italic;
+        }
+        .philosophy-box p {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .history-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-left: 2px solid var(--accent-color);
+            margin-left: 8px;
+        }
+        .history-item {
+            position: relative;
+            padding: 0 0 18px 24px;
+            display: flex;
+            gap: 20px;
+            align-items: baseline;
+        }
+        .history-item:last-child {
+            padding-bottom: 0;
+        }
+        .history-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+        .history-date {
+            font-weight: 800;
+            color: var(--tech-teal);
+            min-width: 82px;
+            font-size: 14px;
+        }
+        .history-desc {
+            font-size: 15px;
+            color: var(--text-main);
+        }
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .org-ceo {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .org-depts {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+        .org-dept {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--tech-teal);
+            border-radius: 8px;
+            padding: 16px 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .cert-card {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .cert-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            color: var(--primary-color);
+        }
+        .cert-card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .cert-meta {
+            font-size: 12px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .ref-table-wrap {
+            overflow-x: auto;
+        }
+        .ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .ref-table th,
+        .ref-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .ref-table th {
+            background-color: var(--bg-light);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .customer-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .customer-badge {
+            background-color: #f0fdfa;
+            border: 1px solid #99f6e4;
+            color: var(--primary-color);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        @media (max-width: 900px) {
+            .overview-grid,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+            .org-depts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .org-depts {
+                grid-template-columns: 1fr;
+            }
+            .history-item {
+                flex-direction: column;
+                gap: 4px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 상단 네비게이션 바 -->
-    <header>
-        <a href="index.html" class="logo">
-            <img src="../logo.png" alt="(주)일정">
-        </a>
-        <nav>
-            <a href="business.html">Business</a>
-            <a href="about.html" class="active">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="index.html" class="home-btn">Home</a>
-            <!-- 한국어 회사소개 페이지로 이동 -->
-            <a href="../about.html" style="font-weight: bold; color: #2e6f40; margin-left: 10px;">KOR</a>
-        </nav>
+    <!-- Top Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Go to ILJEONG Home">
+                <img src="../logo.png" alt="ILJEONG Co., Ltd.">
+            </a>
+
+            <!-- Mobile Hamburger Button -->
+            <button type="button" class="mobile-menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="business.html">Business</a>
+                <a href="about.html" class="active">About Us</a>
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn-contact-nav">Contact &amp; RFQ</a>
+                    <a href="../about.html" class="btn-lang" lang="ko">KOR</a>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <!-- 본문 내용 -->
-    <div class="main-container">
-        <div class="content-card">
+    <main>
+        <!-- Sub-page Banner -->
+        <section class="page-banner">
+            <span class="hero-badge">ABOUT ILJEONG CO., LTD.</span>
             <h1>About Us</h1>
-            
-            <div class="company-intro">
-                <p>Welcome to ILJEONG Co., Ltd.</p>
-                <p>We are a specialized engineering company dedicated to maximizing the performance of condensers and heat exchangers in power plants and industrial facilities through advanced solutions such as Condenser Tube Cleaning Systems (CTCS) and Debris Filters(DF).</p>
-                <p>With a firm belief that stable plant operation and energy efficiency form the backbone of industrial growth, we are committed to extending equipment lifespan and reducing operational costs for our clients through uncompromised quality and prompt technical support. We will continuously strive to be your most trusted partner through ongoing technological innovation.</p>
+            <p>Established in 2006, ILJEONG Co., Ltd. is a manufacturing and engineering company providing repair and commissioning tests for Condenser Tube Cleaning Systems (CTCS), Debris Filters, and Gland Steam Condenser Blower Packages.</p>
+        </section>
+
+        <div class="main-container" style="max-width: 1120px;">
+            <article class="content-card">
+
+                <!-- 1. Company Introduce -->
+                <section class="about-section" id="overview">
+                    <h2 class="about-section-title">1. Company Introduce</h2>
+                    <div class="overview-grid">
+                        <div class="facility-box">
+                            <img src="../factory.jpg" alt="ILJEONG Co., Ltd. Factory and Office in Busan">
+                        </div>
+                        <div>
+                            <table class="info-table">
+                                <tbody>
+                                    <tr>
+                                        <th>Company Name</th>
+                                        <td>IL JUNG Co., Ltd. ((주)일정)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>CEO</th>
+                                        <td>D.J. Lee</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Founded</th>
+                                        <td>October 2006</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Core Scope</th>
+                                        <td>Subcontractor of Doosan Enerbility; manufacturing &amp; engineering with repair &amp; commissioning test for CTCS, Debris Filter, and Gland Steam Condenser Blower PKG</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Landed Property</th>
+                                        <td>2,241 m²</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Address</th>
+                                        <td>7, Mieumsandan-ro 377 beon-gil, Gangseo-gu, Busan, Korea</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Contact</th>
+                                        <td>Tel: +82-51-831-2434<br>Email: sales@il-jung.co.kr</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="philosophy-box">
+                        <p>
+                            Oriented toward the world's leading manufacturers, IL JUNG Co., Ltd. is never satisfied with the present and commits to best quality, best service, and best technology to optimize customer needs.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 2. Company History -->
+                <section class="about-section" id="history">
+                    <h2 class="about-section-title">2. Company History</h2>
+                    <ul class="history-list">
+                        <li class="history-item">
+                            <span class="history-date">2024.12</span>
+                            <span class="history-desc">Obtained CTCS / DF Equipment Supplier Registration from Korea Electric Power Corp. (KEPCO)</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2023.12</span>
+                            <span class="history-desc">Contracted with Doosan for Gland Steam Condenser Blower PKG unit price</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2023.05</span>
+                            <span class="history-desc">Obtained ISO 14001 &amp; ISO 45001 certifications</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2021.10</span>
+                            <span class="history-desc">Obtained Power Plant Maintenance Certification</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2021.05</span>
+                            <span class="history-desc">Obtained Construction Industry Certification</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2017.11</span>
+                            <span class="history-desc">Obtained ISO 9001 certification</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2015.01</span>
+                            <span class="history-desc">Accepted as a Corporate Research Center</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2014.12</span>
+                            <span class="history-desc">Registered as a Venture Company</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2013.10</span>
+                            <span class="history-desc">Relocated the factory</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2008.02</span>
+                            <span class="history-desc">Registered Nuclear 'R' class of Doosan</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2006.10</span>
+                            <span class="history-desc">Foundation of IL JUNG Co., Ltd.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 3. Company Organization -->
+                <section class="about-section" id="organization">
+                    <h2 class="about-section-title">3. Company Organization</h2>
+                    <div class="org-chart">
+                        <div class="org-ceo">CEO : D.J. Lee</div>
+                        <div class="org-depts">
+                            <div class="org-dept">Control / Procure Dept.</div>
+                            <div class="org-dept">Design Dept.</div>
+                            <div class="org-dept">C/S &amp; Manufacturing Dept.</div>
+                            <div class="org-dept">Research Dept.</div>
+                            <div class="org-dept">QC Dept.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Quality Assurance -->
+                <section class="about-section" id="quality">
+                    <h2 class="about-section-title">4. Quality Assurance</h2>
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <h3>ISO 9001:2015</h3>
+                            <p>Quality Management System for Design, Development and Production of Heat Exchanger, Pressure Vessel, TCS and Condenser for Industrial Machinery, Thermal and Nuclear Power Plants</p>
+                            <div class="cert-meta">Cert No.: Q 1529 | IAF Code: 17</div>
+                        </div>
+                        <div class="cert-card">
+                            <h3>ISO 14001:2015</h3>
+                            <p>Environmental Management System for Design, Manufacturing and Maintenance of Heat Exchanger, Pressure Vessel, CTCS and Filter System for Industrial &amp; Power Plants</p>
+                            <div class="cert-meta">Cert No.: E 1529 | IAF Codes: 17, 18</div>
+                        </div>
+                        <div class="cert-card">
+                            <h3>ISO 45001:2018</h3>
+                            <p>Occupational Health &amp; Safety Management System for Design, Manufacturing and Maintenance of Heat Exchanger, Pressure Vessel, CTCS and Filter System for Industrial &amp; Power Plants</p>
+                            <div class="cert-meta">Cert No.: 0 1529 | IAF Codes: 17, 18</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Experience & Major Customers -->
+                <section class="about-section" id="experience">
+                    <h2 class="about-section-title">5. Experience &amp; Major Customers</h2>
+                    <p style="margin-top:0;color:var(--text-muted);font-size:15px;">
+                        Proven track record delivering CTCS, Debris Filters, and GSC Blower Packages to domestic and overseas power plants and industrial facilities.
+                    </p>
+
+                    <div class="ref-table-wrap">
+                        <table class="ref-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Representative Project</th>
+                                    <th>Customer / EPC</th>
+                                    <th>Equipment</th>
+                                    <th>Delivery</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>Sinhanul 1,2 Nuclear Power Plant</td>
+                                    <td>KHNP / Doosan Heavy Industries</td>
+                                    <td>CTCS &amp; Debris Filter (2×1,400MW, 12 Sets)</td>
+                                    <td>2015.08</td>
+                                </tr>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>Samcheok Blue Power / Goseong Green Power</td>
+                                    <td>POSCO / KOEN / Doosan</td>
+                                    <td>CTCS &amp; Debris Filter (8 Sets each)</td>
+                                    <td>2019.10 – 2022.03</td>
+                                </tr>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>Hanul 3&amp;4 / Hanbit 3&amp;4 / POSCO Gwangyang &amp; Pohang</td>
+                                    <td>KHNP / POSCO / Doosan</td>
+                                    <td>ESW Debris Filter, CTCS &amp; Debris Filter</td>
+                                    <td>2022.10 – 2024.07</td>
+                                </tr>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>Song Hau 1 / Assuit / Muara Tawar</td>
+                                    <td>PVN / UEEPC / PJB / Doosan</td>
+                                    <td>CTCS &amp; Debris Filter Packages</td>
+                                    <td>2017.12 – 2018.10</td>
+                                </tr>
+                                <tr>
+                                    <td>GSC Blower PKG</td>
+                                    <td>Taiba &amp; Qassim (KSA), SYR2, Boryeong, Bucheon #1, Gumi, Andong</td>
+                                    <td>SPPC / KOWEPO / KOMIPO / KOSPO / GS / Doosan Enerbility</td>
+                                    <td>Gland Steam Condenser Blower PKG</td>
+                                    <td>2024.03 – 2025.10</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="customer-badges" aria-label="Major Customers">
+                        <span class="customer-badge">DOOSAN</span>
+                        <span class="customer-badge">SK innovation</span>
+                        <span class="customer-badge">POSCO</span>
+                        <span class="customer-badge">KOSPO</span>
+                        <span class="customer-badge">KOSEP</span>
+                        <span class="customer-badge">KOMIPO</span>
+                        <span class="customer-badge">KOEN</span>
+                        <span class="customer-badge">EWP</span>
+                        <span class="customer-badge">KHNP</span>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Common Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h2>ILJEONG Co., Ltd.</h2>
+                <ul class="footer-info">
+                    <li>CEO: Dong-jin Lee | Business Registration No.: 606-86-00030</li>
+                    <li>Headquarters &amp; Factory: 7, Mieumsandan-ro 377beon-gil, Gangseo-gu, Busan, Republic of Korea</li>
+                    <li>Tel: +82-51-831-2434 | Email: sales@il-jung.co.kr</li>
+                </ul>
             </div>
-            
-            <div class="ceo-message">
-                "All executives and employees of ILJEONG Co., Ltd. are fully dedicated on-site to delivering top-tier power plant solutions. We aim to grow as a sustainable companion alongside our customers. We ask for your continued support and interest."
-                <p style="text-align: right; margin-top: 15px; margin-bottom: 0; font-weight: bold; font-style: normal;">- Management & Employees -</p>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="business.html">Business (CTCS / DF / GSC)</a></li>
+                    <li><a href="about.html">About Us &amp; Certifications</a></li>
+                    <li><a href="contact.html">Contact &amp; RFQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Global &amp; Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html" lang="ko">Korean Website (국문)</a></li>
+                    <!-- <li><a href="../assets/ILJEONG_Company_Brochure.pdf" download>Product Catalog (PDF)</a></li> -->
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
             </div>
         </div>
-    </div>
 
+        <div class="footer-bottom">
+            <span>&copy; 2026 ILJEONG Co., Ltd. All Rights Reserved.</span>
+            <span>Engineered for Power Plant Reliability.</span>
+        </div>
+    </footer>
+
+    <!-- Common Script -->
+    <script src="../js/app.js"></script>
 </body>
 </html>
