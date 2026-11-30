@@ -3,75 +3,565 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>(주)일정 - Business</title>
-    <!-- 상위 폴더의 공통 CSS 연결 -->
+    <title>Business &amp; Solutions | ILJEONG Co., Ltd.</title>
+    <meta name="description" content="Explore ILJEONG Co., Ltd.'s core power plant engineering solutions: Condenser Tube Cleaning Systems (CTCS), Debris Filters, Gland Steam Condenser (GSC) Blower Packages, and O&M services.">
+    <meta name="keywords" content="ILJEONG Business, CTCS, Condenser Tube Cleaning System, Debris Filter, GSC Blower PKG, Gland Steam Condenser, Power Plant Maintenance">
+
+    <!-- Open Graph (SNS & Search Engine Optimization) -->
+    <!-- <meta property="og:type" content="website">
+    <meta property="og:title" content="Business & Solutions | ILJEONG Co., Ltd.">
+    <meta property="og:description" content="Engineering, manufacturing, and commissioning of CTCS, Debris Filters, and GSC Blower Packages.">
+    <meta property="og:image" content="https://www.iljeong-eng.com/og-image.jpg">
+    <meta property="og:url" content="https://www.iljeong-eng.com/en/business.html"> -->
+
+    <!-- Multilingual SEO (hreflang) -->
+    <!-- <link rel="alternate" hreflang="ko" href="https://www.iljeong-eng.com/business.html">
+    <link rel="alternate" hreflang="en" href="https://www.iljeong-eng.com/en/business.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iljeong-eng.com/business.html"> -->
+
     <link rel="stylesheet" href="../style.css">
-    <!-- 상위 폴더의 파비콘 연결 -->
     <link rel="icon" href="../favicon.ico" type="image/x-icon">
     <style>
-        /* en/business.html 전용 스타일: 세로 3단(수직 나열) 구성 */
-        .business-list {
+        .page-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(27, 67, 50, 0.9) 100%);
+            color: #ffffff;
+            padding: 64px 24px;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 8px 0 12px;
+        }
+        .page-banner p {
+            color: #cbd5e1;
+            font-size: 16px;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        /* Sticky Quick Nav */
+        .biz-quick-nav {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: var(--header-height);
+            z-index: 900;
+        }
+        .biz-quick-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
             display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-top: 30px;
+            gap: 8px;
+            overflow-x: auto;
         }
-        .business-item {
-            background: #f7f9f8;
-            padding: 24px;
-            border-radius: 8px;
-            border: 1px solid #d8e3dc;
+        .biz-quick-inner a {
+            padding: 14px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
         }
-        .business-item h3 {
-            color: #40916c;
-            margin-top: 0;
-            margin-bottom: 10px;
+        .biz-quick-inner a:hover {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
         }
-        .business-item p {
+        /* Product Detail Cards */
+        .product-detail-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 36px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            scroll-margin-top: 140px;
+        }
+        .product-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .product-header h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 8px 0 6px;
+        }
+        .product-sub {
+            font-size: 15px;
+            color: var(--text-muted);
             margin: 0;
-            line-height: 1.6;
+        }
+        .product-body-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+        .product-visual {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .product-visual img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .visual-caption {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .feature-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0 0 12px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px;
+        }
+        .feature-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+        .feature-list li::before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: var(--tech-teal);
+            font-weight: 700;
+        }
+        .tech-spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+        .tech-spec-table th,
+        .tech-spec-table td {
+            border: 1px solid var(--border-color);
+            padding: 11px 14px;
+            text-align: left;
+        }
+        .tech-spec-table th {
+            width: 34%;
+            background-color: var(--bg-light);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .component-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .component-tag {
+            background-color: #f0fdfa;
+            border: 1px solid #99f6e4;
+            color: var(--primary-color);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+        /* Engineering & Maintenance Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .service-box {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 24px;
+        }
+        .service-box h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+        .service-box p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+        /* Bottom RFQ CTA Banner */
+        .biz-cta-banner {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--tech-teal) 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 40px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .biz-cta-banner h2 {
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+        .biz-cta-banner p {
+            margin: 0;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+        @media (max-width: 900px) {
+            .product-body-grid,
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-detail-card {
+                padding: 28px 20px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 상단 네비게이션 바 -->
-    <header>
-        <a href="index.html" class="logo">
-            <img src="../logo.png" alt="(주)일정">
-        </a>
-        <nav>
-            <a href="business.html" class="active">Business</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="index.html" class="home-btn">Home</a>
-            <!-- 한국어 사업분야 페이지로 이동 -->
-            <a href="../business.html" style="font-weight: bold; color: #2e6f40; margin-left: 10px;">KOR</a>
-        </nav>
+    <!-- Top Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Go to ILJEONG Home">
+                <img src="../logo.png" alt="ILJEONG Co., Ltd.">
+            </a>
+
+            <!-- Mobile Hamburger Button -->
+            <button type="button" class="mobile-menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="business.html" class="active">Business</a>
+                <a href="about.html">About Us</a>
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn-contact-nav">Contact &amp; RFQ</a>
+                    <a href="../business.html" class="btn-lang" lang="ko">KOR</a>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <!-- 본문 내용 -->
-    <div class="main-container">
-        <div class="content-card">
-            <h1>Business Area</h1>
-            <p>We provide advanced solutions engineered to optimize power plant performance and reliability.</p>
-            
-            <div class="business-list">
-                <div class="business-item">
-                    <h3>01. Condenser Tube Cleaning System</h3>
-                    <p>Providing customized cleaning solutions to maximize heat transfer efficiency and maintain stable turbine output by continuously removing debris from condenser tubes.</p>
+    <main>
+        <!-- Sub-page Top Banner -->
+        <section class="page-banner">
+            <span class="hero-badge">BUSINESS &amp; ENGINEERING SOLUTIONS</span>
+            <h1>Business &amp; Core Solutions</h1>
+            <p>We provide custom engineering, manufacturing, repair, and commissioning services to maximize heat transfer efficiency and protect critical cooling systems in thermal, nuclear, and combined-cycle power plants.</p>
+        </section>
+
+        <!-- Product Quick Navigation -->
+        <nav class="biz-quick-nav" aria-label="Product Quick Navigation">
+            <div class="biz-quick-inner">
+                <a href="#ctcs">01. Condenser Tube Cleaning System (CTCS)</a>
+                <a href="#debris-filter">02. Debris Filter</a>
+                <a href="#gsc">03. GSC Blower PKG</a>
+                <a href="#engineering-service">04. Maintenance &amp; Commissioning</a>
+            </div>
+        </nav>
+
+        <div class="main-container" style="max-width: 1120px;">
+
+            <!-- 01. CTCS -->
+            <section class="product-detail-card" id="ctcs">
+                <div class="product-header">
+                    <div>
+                        <span class="card-code">SYSTEM 01</span>
+                        <h2>Condenser Tube Cleaning System (CTCS)</h2>
+                        <p class="product-sub">Continuous Online Condenser &amp; Heat Exchanger Tube Cleaning Solution</p>
+                    </div>
+                    <a href="contact.html" class="btn-contact-nav">Inquire About CTCS</a>
                 </div>
-                <div class="business-item">
-                    <h3>02. Debris Filter</h3>
-                    <p>Effectively blocking debris and marine life entering the cooling water system to prevent tube damage and enhance operational stability.</p>
+
+                <div class="product-body-grid">
+                    <div>
+                        <h3 class="feature-heading">System Overview &amp; Principle</h3>
+                        <p style="font-size:15px; color:var(--text-main); margin-top:0;">
+                            During plant operation, sponge rubber balls slightly larger than the inner tube diameter are circulated through the cooling water system to mechanically wipe away scale, slime, and bio-fouling inside condenser and large heat exchanger tubes.
+                        </p>
+
+                        <h3 class="feature-heading">Key Operational Benefits</h3>
+                        <ul class="feature-list">
+                            <li><strong>Maintains Condenser Vacuum &amp; Turbine Output:</strong> Eliminates fouling resistance to preserve design heat transfer efficiency (up to 99.5%).</li>
+                            <li><strong>Uninterrupted Online Cleaning:</strong> Eliminates costly plant shutdowns for manual tube cleaning and reduces chemical cleaning expenses.</li>
+                            <li><strong>Extends Tube Service Life:</strong> Prevents under-deposit corrosion and localized pitting inside condenser tubes.</li>
+                        </ul>
+
+                        <h3 class="feature-heading">Main Components</h3>
+                        <div class="component-tags">
+                            <span class="component-tag">Ball Strainer</span>
+                            <span class="component-tag">Ball Recirculation Pump</span>
+                            <span class="component-tag">Ball Collector &amp; Sorter</span>
+                            <span class="component-tag">Ball Injection Nozzle</span>
+                            <span class="component-tag">PLC Local Control Panel</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="product-visual">
+                            <img src="../product-ctcs.jpg" alt="Condenser Tube Cleaning System Diagram and Equipment">
+                            <span class="visual-caption">CTCS Sponge Ball Circulation &amp; Recovery Loop</span>
+                        </div>
+
+                        <table class="tech-spec-table">
+                            <tbody>
+                                <tr>
+                                    <th>Application</th>
+                                    <td>Nuclear, Thermal, Combined-Cycle Condensers &amp; Large Heat Exchangers</td>
+                                </tr>
+                                <tr>
+                                    <th>Operation Mode</th>
+                                    <td>PLC Automatic Continuous / Intermittent Circulation &amp; Collection</td>
+                                </tr>
+                                <tr>
+                                    <th>Cleaning Balls</th>
+                                    <td>Natural Sponge Rubber Balls (Soft / Medium / Hard / Abrasive Coated)</td>
+                                </tr>
+                                <tr>
+                                    <th>Materials</th>
+                                    <td>STS 316L, Super Duplex, Seawater-Resistant Rubber/Epoxy Lined CS</td>
+                                </tr>
+                                <tr>
+                                    <th>Standards</th>
+                                    <td>ASME, KS, KEPIC, KEPCO Qualified Supplier Standards</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="business-item">
-                    <h3>03. GSC (Gland Steam Condenser)</h3>
-                    <p>Efficiently capturing and condensing steam leaked from the turbine gland seals to prevent plant energy loss and improve vacuum maintenance performance.</p>
+            </section>
+
+            <!-- 02. Debris Filter -->
+            <section class="product-detail-card" id="debris-filter">
+                <div class="product-header">
+                    <div>
+                        <span class="card-code">SYSTEM 02</span>
+                        <h2>Debris Filter</h2>
+                        <p class="product-sub">Precision Cooling Water Filtration &amp; Automatic Differential Pressure Backwash System</p>
+                    </div>
+                    <a href="contact.html" class="btn-contact-nav">Inquire About Debris Filter</a>
                 </div>
+
+                <div class="product-body-grid">
+                    <div>
+                        <h3 class="feature-heading">System Overview &amp; Principle</h3>
+                        <p style="font-size:15px; color:var(--text-main); margin-top:0;">
+                            Installed upstream of condensers and heat exchangers, the Debris Filter captures shells, seaweed, plastics, and suspended solids that pass through intake screens, preventing tube blockage and erosion-corrosion damage.
+                        </p>
+
+                        <h3 class="feature-heading">Key Engineering Features</h3>
+                        <ul class="feature-list">
+                            <li><strong>Differential Pressure (ΔP) Auto-Backwash:</strong> Automatically discharges accumulated debris without interrupting cooling water supply once preset ΔP is reached.</li>
+                            <li><strong>Low Head-Loss Hydraulic Design:</strong> Optimized internal flow geometry minimizes pressure drop and vortex formation, saving pump power.</li>
+                            <li><strong>Seamless CTCS Integration:</strong> Prevents debris contamination in the ball loop and maximizes sponge ball recovery rates.</li>
+                        </ul>
+
+                        <h3 class="feature-heading">Target Systems</h3>
+                        <div class="component-tags">
+                            <span class="component-tag">Main Circulating Water System (CWS)</span>
+                            <span class="component-tag">Nuclear Essential Service Water (ESW)</span>
+                            <span class="component-tag">Desalination &amp; Industrial Cooling Loops</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="product-visual">
+                            <img src="../product-df.jpg" alt="Debris Filter Equipment">
+                            <span class="visual-caption">Debris Filter Vessel &amp; Automatic Backwash Drive</span>
+                        </div>
+
+                        <table class="tech-spec-table">
+                            <tbody>
+                                <tr>
+                                    <th>Filtration Mesh</th>
+                                    <td>Custom perforated screen sized to tube ID (typically Ø2 – Ø6 mm)</td>
+                                </tr>
+                                <tr>
+                                    <th>Cleaning Method</th>
+                                    <td>Differential Pressure (ΔP) &amp; Timer-Controlled Auto-Backwash</td>
+                                </tr>
+                                <tr>
+                                    <th>Materials</th>
+                                    <td>Super Duplex (UNS S32750), STS 316L, Anti-Corrosion Lining</td>
+                                </tr>
+                                <tr>
+                                    <th>Configuration</th>
+                                    <td>Horizontal, Vertical, or Elbow-Type Custom Layouts</td>
+                                </tr>
+                                <tr>
+                                    <th>Certifications</th>
+                                    <td>ASME Sec. VIII Div.1, ISO 9001/14001/45001, KEPIC</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03. GSC Blower PKG -->
+            <section class="product-detail-card" id="gsc">
+                <div class="product-header">
+                    <div>
+                        <span class="card-code">SYSTEM 03</span>
+                        <h2>Gland Steam Condenser (GSC) Blower PKG</h2>
+                        <p class="product-sub">Steam Turbine Gland Seal Leakage Recovery &amp; Vacuum Maintenance Skid Package</p>
+                    </div>
+                    <a href="contact.html" class="btn-contact-nav">Inquire About GSC PKG</a>
+                </div>
+
+                <div class="product-body-grid">
+                    <div>
+                        <h3 class="feature-heading">System Overview &amp; Principle</h3>
+                        <p style="font-size:15px; color:var(--text-main); margin-top:0;">
+                            Extracts steam-air mixtures leaking from steam turbine high- and low-pressure gland seals using exhaust blowers to maintain slight vacuum inside the condenser, recovering condensed steam back into the condensate cycle to boost overall plant thermal efficiency.
+                        </p>
+
+                        <h3 class="feature-heading">Key Features &amp; Track Record</h3>
+                        <ul class="feature-list">
+                            <li><strong>Integrated Skid Package:</strong> Combines the shell-and-tube condenser, 2×100% exhaust blowers, piping, dampers, silencers, and instrumentation on a single compact skid.</li>
+                            <li><strong>Proven Global Track Record:</strong> Unit-price contracted partner with Doosan Enerbility, supplying domestic combined-cycle plants and overseas projects in Saudi Arabia (Taiba, Qassim).</li>
+                            <li><strong>Low Vibration &amp; Noise:</strong> Precision dynamic balancing and acoustic design ensure reliable operation in turbine halls.</li>
+                        </ul>
+
+                        <h3 class="feature-heading">Package Scope</h3>
+                        <div class="component-tags">
+                            <span class="component-tag">Gland Steam Condenser (Shell &amp; Tube)</span>
+                            <span class="component-tag">Exhaust Blowers &amp; Motors (2×100%)</span>
+                            <span class="component-tag">Dampers, Silencer &amp; Piping</span>
+                            <span class="component-tag">Common Base Skid &amp; Instruments</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="product-visual">
+                            <img src="../product-gsc.jpg" alt="Gland Steam Condenser Blower Package Skid">
+                            <span class="visual-caption">Gland Steam Condenser Blower PKG Integrated Skid</span>
+                        </div>
+
+                        <table class="tech-spec-table">
+                            <tbody>
+                                <tr>
+                                    <th>Design Codes</th>
+                                    <td>ASME Sec. VIII Div.1 / TEMA Class C·R / HEI Standards</td>
+                                </tr>
+                                <tr>
+                                    <th>Blower Setup</th>
+                                    <td>2 × 100% Duty &amp; Standby Centrifugal Blowers with High-Efficiency Motors</td>
+                                </tr>
+                                <tr>
+                                    <th>Tube Materials</th>
+                                    <td>STS 304 / STS 316L / Titanium (selected per cooling water quality)</td>
+                                </tr>
+                                <tr>
+                                    <th>Delivery Scope</th>
+                                    <td>Engineering, Fabrication, Assembly, FAT, and Site Commissioning</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04. Engineering, Maintenance & Commissioning -->
+            <section class="product-detail-card" id="engineering-service">
+                <div class="product-header" style="margin-bottom: 16px;">
+                    <div>
+                        <span class="card-code">TOTAL SERVICE</span>
+                        <h2>Design, Manufacturing, Maintenance &amp; Commissioning</h2>
+                        <p class="product-sub">Backed by our Corporate Research Center and Power Plant Maintenance Certification, we support both greenfield projects and brownfield retrofits/overhauls.</p>
+                    </div>
+                </div>
+
+                <div class="service-grid">
+                    <div class="service-box">
+                        <h3>Custom Engineering</h3>
+                        <p>3D mechanical design, thermal rating, and flow/structural analysis tailored to plant cooling water quality, flow rates, and footprint constraints.</p>
+                    </div>
+                    <div class="service-box">
+                        <h3>In-House Fabrication &amp; QA</h3>
+                        <p>Precision manufacturing, NDT inspection, and hydrostatic/performance testing at our 2,241 m² Busan facility under ISO 9001, 14001, and 45001 systems.</p>
+                    </div>
+                    <div class="service-box">
+                        <h3>Overhaul (O/H) &amp; Commissioning</h3>
+                        <p>Site installation supervision, commissioning tests, strainer/filter screen retrofits, and rapid supply of genuine spare parts.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom RFQ CTA -->
+            <section class="biz-cta-banner">
+                <div>
+                    <h2>Need Technical Review or Project Quotation?</h2>
+                    <p>Share your plant capacity, cooling water parameters, or spare part requirements, and our engineering team will respond promptly.</p>
+                </div>
+                <a href="contact.html" class="btn-primary">Submit Technical / RFQ Inquiry →</a>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Common Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h2>ILJEONG Co., Ltd.</h2>
+                <ul class="footer-info">
+                    <li>CEO: Dong-jin Lee | Business Registration No.: 606-86-00030</li>
+                    <li>Headquarters &amp; Factory: 7, Mieumsandan-ro 377beon-gil, Gangseo-gu, Busan, Republic of Korea</li>
+                    <li>Tel: +82-51-831-2434 | Email: sales@il-jung.co.kr</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="business.html">Business (CTCS / DF / GSC)</a></li>
+                    <li><a href="about.html">About Us &amp; Certifications</a></li>
+                    <li><a href="contact.html">Contact &amp; RFQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Global &amp; Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html" lang="ko">Korean Website (국문)</a></li>
+                    <!-- <li><a href="../assets/ILJEONG_Company_Brochure.pdf" download>Product Catalog (PDF)</a></li> -->
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
             </div>
         </div>
-    </div>
 
+        <div class="footer-bottom">
+            <span>&copy; 2026 ILJEONG Co., Ltd. All Rights Reserved.</span>
+            <span>Engineered for Power Plant Reliability.</span>
+        </div>
+    </footer>
+
+    <!-- Common Script -->
+    <script src="../js/app.js"></script>
 </body>
 </html>
