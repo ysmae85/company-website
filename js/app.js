@@ -51,8 +51,8 @@ function initContactForm() {
         sending: isEnglish ? 'Sending...' : '전송 중...',
         defaultBtn: isEnglish ? 'Send Message' : '문의 전송하기',
             timeoutError: isEnglish
-            ? 'Server response timed out. Please contact us directly at sales@iljeong-eng.com.'
-            : '서버 응답 시간이 초과되었습니다. 급하신 경우 sales@iljeong-eng.com으로 직접 문의해 주세요.',
+            ? 'Server response timed out. Please contact us directly at sales@il-jung.co.kr.'
+            : '서버 응답 시간이 초과되었습니다. 급하신 경우 sales@il-jung.co.kr으로 직접 문의해 주세요.',
             networkError: isEnglish
             ? 'An error occurred while sending. Please try again later.'
             : '전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.'
@@ -113,7 +113,7 @@ function initContactForm() {
                           lang: isEnglish ? 'EN' : 'KO'
             };
 
-            const GAS_URL = 'https://script.google.com/macros/s/AKfycbyXCRUQhln1mDCZ14yO4_fC__YCwTTWQYQvBjRkF4YyVj6BQfWX4lheZFDzImqnBDqW/exec';
+            const GAS_URL = 'https://script.google.com/macros/s/AKfycbzCS2onQrRZ7-_j404eFkQn6oYwKnZK8_5xdzICmjZYoNSqxgXAzMPAqoIwy1C5EhJE/exec';
 
             const response = await fetch(GAS_URL, {
                 method: 'POST',
