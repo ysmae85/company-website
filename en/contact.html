@@ -3,139 +3,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>(주)일정 - Contact Us</title>
+    <title>Contact &amp; RFQ | ILJEONG Co., Ltd.</title>
+    <meta name="description" content="Submit project inquiries, technical consultations, or RFQs for ILJEONG's Condenser Tube Cleaning Systems (CTCS), Debris Filters, and Gland Steam Condensers (GSC).">
+    <meta name="keywords" content="ILJEONG Contact, CTCS RFQ, Debris Filter Inquiry, GSC Engineering, Power Plant Equipment">
+
+    <!-- Open Graph (SNS & Search Engine Optimization) -->
+    <!-- <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact & RFQ | ILJEONG Co., Ltd.">
+    <meta property="og:description" content="Get in touch with ILJEONG's engineering team for CTCS, Debris Filter, and GSC solutions.">
+    <meta property="og:image" content="https://www.iljeong-eng.com/og-image.jpg">
+    <meta property="og:url" content="https://www.iljeong-eng.com/en/contact.html"> -->
+
+    <!-- Multilingual SEO (hreflang) -->
+    <!-- <link rel="alternate" hreflang="ko" href="https://www.iljeong-eng.com/contact.html">
+    <link rel="alternate" hreflang="en" href="https://www.iljeong-eng.com/en/contact.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iljeong-eng.com/contact.html"> -->
+
     <link rel="stylesheet" href="../style.css">
     <link rel="icon" href="../favicon.ico" type="image/x-icon">
     <style>
-        .contact-form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
-        .contact-form label { font-weight: bold; color: #2e6f40; }
-        .contact-form input, .contact-form textarea {
-            padding: 12px; border: 1px solid #d8e3dc; border-radius: 6px; font-size: 15px; width: 100%; box-sizing: border-box;
+        /* Contact Page Dedicated Layout & Form Styles */
+        .page-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(27, 67, 50, 0.9) 100%);
+            color: #ffffff;
+            padding: 64px 24px;
+            text-align: center;
         }
-        .contact-form textarea { resize: vertical; height: 150px; }
-        .contact-form button {
-            background-color: #2e6f40; color: white; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s;
+        .page-banner h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 8px 0 12px;
         }
-        .contact-form button:hover { background-color: #1f4b2b; }
-        .honeypot { display: none !important; }
-        #response-msg { margin-top: 15px; font-weight: bold; text-align: center; }
+        .page-banner p {
+            color: #cbd5e1;
+            font-size: 16px;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 32px;
+            align-items: start;
+        }
+        .contact-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .contact-info-card h2 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin: 0 0 12px;
+        }
+        .contact-info-card > p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0 0 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .info-item {
+            margin-bottom: 20px;
+        }
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        .info-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--tech-teal);
+            margin-bottom: 4px;
+        }
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        .required-mark {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+        }
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .captcha-box {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .privacy-check-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0 24px;
+        }
+        .privacy-check-group input[type="checkbox"] {
+            margin-top: 4px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+        .privacy-check-group label {
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .privacy-check-group a {
+            color: var(--primary-color);
+            text-decoration: underline;
+            font-weight: 700;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 15px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        #response-msg {
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            min-height: 22px;
+        }
+        /* Honeypot Field Hidden from Users */
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        @media (max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="logo">
-            <img src="../logo.png" alt="(주)일정">
-        </a>
-        <nav>
-            <a href="business.html">Business</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html" class="active">Contact Us</a>
-            <a href="index.html" class="home-btn">Home</a>
-            <a href="../contact.html" style="font-weight: bold; color: #2e6f40; margin-left: 10px;">KOR</a>
-        </nav>
+    <!-- Top Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Go to ILJEONG Home">
+                <img src="../logo.png" alt="ILJEONG Co., Ltd.">
+            </a>
+
+            <!-- Mobile Hamburger Button -->
+            <button type="button" class="mobile-menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="business.html">Business</a>
+                <a href="about.html">About Us</a>
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn-contact-nav active">Contact &amp; RFQ</a>
+                    <a href="../contact.html" class="btn-lang" lang="ko">KOR</a>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <div class="main-container">
-        <div class="content-card">
-            <h1>Contact Us</h1>
-            <p>If you have any questions or collaboration proposals, please leave them below.</p>
-            
-            <form id="contactForm" class="contact-form">
-                <div class="honeypot">
-                    <label>Website</label>
-                    <input type="text" id="website" name="website" autocomplete="off">
-                </div>
+    <main>
+        <!-- Sub-page Top Banner -->
+        <section class="page-banner">
+            <span class="hero-badge">CONTACT &amp; INQUIRY</span>
+            <h1>Project &amp; Technical Inquiry</h1>
+            <p>Please submit your inquiry regarding CTCS, Debris Filters, GSC, or spare parts. Our engineering team will review your requirements and respond promptly.</p>
+        </section>
 
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required placeholder="Enter your name">
-                
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required placeholder="Enter your email address">
-                
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required placeholder="Enter your message in detail"></textarea>
-                
-                <label for="captcha" id="captcha-label">Security Check: Solve the math problem (Loading...)</label>
-                <input type="number" id="captcha" name="captcha" required placeholder="Enter the answer">
+        <div class="main-container" style="max-width: 1120px;">
+            <div class="contact-layout">
+                <!-- Left: Contact Information -->
+                <aside class="contact-info-card">
+                    <h2>Global Sales &amp; Support</h2>
+                    <p>You may also reach out directly via phone or email for RFQ submissions and technical datasheets.</p>
 
-                <button type="submit" id="submit-btn">Send Message</button>
-            </form>
-            <div id="response-msg"></div>
+                    <div class="info-item">
+                        <span class="info-label">Headquarters &amp; Factory</span>
+                        <span class="info-value">7, Mieumsandan-ro 377beon-gil, Gangseo-gu, Busan, Republic of Korea</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Telephone</span>
+                        <span class="info-value"><a href="tel:+82-51-831-2434">+82-51-831-2434</a></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Engineering &amp; Sales Email</span>
+                        <span class="info-value"><a href="mailto:sales@il-jung.co.kr">sales@il-jung.co.kr</a></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Business Hours</span>
+                        <span class="info-value">Mon – Fri, 08:00 – 17:00 KST (UTC+9)</span>
+                    </div>
+                </aside>
+
+                <!-- Right: Online Contact Form (Connected to js/app.js) -->
+                <section class="content-card" style="padding: 36px;">
+                    <form id="contactForm">
+                        <!-- Anti-spam Honeypot -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name" class="form-label">Your Name / Company Name<span class="required-mark">*</span></label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="e.g., John Doe / ABC Engineering" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Business Email<span class="required-mark">*</span></label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="name@company.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Project / Inquiry Details<span class="required-mark">*</span></label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Please specify the equipment of interest (CTCS / Debris Filter / GSC), plant capacity or project overview, and contact details." required></textarea>
+                        </div>
+
+                        <!-- Math Security Verification (Auto-populated by js/app.js) -->
+                        <div class="captcha-box">
+                            <label for="captcha" id="captcha-label" class="form-label">Loading security verification...</label>
+                            <input type="number" id="captcha" name="captcha" class="form-control" placeholder="Enter the answer" required>
+                        </div>
+
+                        <!-- Privacy Policy Agreement -->
+                        <div class="privacy-check-group">
+                            <input type="checkbox" id="privacyAgree" required>
+                            <label for="privacyAgree">
+                                [Required] I agree to the collection and use of personal data in accordance with the <a href="privacy.html" target="_blank">Privacy Policy</a>.
+                            </label>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="btn-submit">Send Message</button>
+                        <div id="response-msg" role="status" aria-live="polite"></div>
+                    </form>
+                </section>
+            </div>
         </div>
-    </div>
+    </main>
 
-    <script>
-        let num1 = Math.floor(Math.random() * 8) + 2;
-        let num2 = Math.floor(Math.random() * 8) + 2;
-        let correctAnswer = num1 + num2;
-        document.getElementById('captcha-label').textContent = `Security Check: What is ${num1} + ${num2}?`;
+    <!-- Common Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h2>ILJEONG Co., Ltd.</h2>
+                <ul class="footer-info">
+                    <li>CEO: Dong-jin Lee | Business Registration No.: 606-86-00030</li>
+                    <li>Headquarters &amp; Factory: 7, Mieumsandan-ro 377beon-gil, Gangseo-gu, Busan, Republic of Korea</li>
+                    <li>Tel: +82-51-831-2434 | Email: sales@il-jung.co.kr</li>
+                </ul>
+            </div>
 
-        document.getElementById('contactForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const msgBox = document.getElementById('response-msg');
-            const btn = document.getElementById('submit-btn');
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="business.html">Business (CTCS / DF / GSC)</a></li>
+                    <li><a href="about.html">About Us &amp; Certifications</a></li>
+                    <li><a href="contact.html">Contact &amp; RFQ</a></li>
+                </ul>
+            </div>
 
-            const userCaptcha = parseInt(document.getElementById('captcha').value);
-            if (userCaptcha !== correctAnswer) {
-                msgBox.style.color = "red";
-                msgBox.textContent = "Incorrect security answer. Please try again.";
-                return;
-            }
+            <div class="footer-col">
+                <h3>Global &amp; Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html" lang="ko">Korean Website (국문)</a></li>
+                    <!-- <li><a href="../assets/ILJEONG_Company_Brochure.pdf" download>Product Catalog (PDF)</a></li> -->
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
 
-            btn.disabled = true;
-            btn.textContent = "Sending...";
-            msgBox.textContent = "";
+        <div class="footer-bottom">
+            <span>&copy; 2026 ILJEONG Co., Ltd. All Rights Reserved.</span>
+            <span>Engineered for Power Plant Reliability.</span>
+        </div>
+    </footer>
 
-            try {
-                let ip = "UNKNOWN_IP";
-                try {
-                    const ipRes = await fetch('https://api.ipify.org?format=json');
-                    const ipData = await ipRes.json();
-                    ip = ipData.ip;
-                } catch(err) { console.log("IP fetch failed"); }
-
-                let browserId = localStorage.getItem('iljeong_client_id');
-                if (!browserId) {
-                    browserId = 'BID_' + Math.random().toString(36).substring(2) + Date.now();
-                    localStorage.setItem('iljeong_client_id', browserId);
-                }
-
-                const clientKey = ip + "_" + browserId;
-
-                const formData = {
-                    name: document.getElementById('name').value,
-                    email: document.getElementById('email').value,
-                    message: document.getElementById('message').value,
-                    website: document.getElementById('website').value,
-                    clientKey: clientKey
-                };
-
-                const GAS_URL = "https://script.google.com/macros/s/AKfycbzdqYV3PLiv3BZ8tT4j4eCDB_Pe7UXDGgO2UG52s3_YFIf-sqsyghAq_KtNPUCqeanZ/exec"; 
-
-                const response = await fetch(GAS_URL, {
-                    method: 'POST',
-                    body: JSON.stringify(formData)
-                });
-                const result = await response.json();
-
-                if (result.status === "success") {
-                    msgBox.style.color = "#2e6f40";
-                    msgBox.textContent = result.message;
-                    document.getElementById('contactForm').reset();
-                } else {
-                    msgBox.style.color = "red";
-                    msgBox.textContent = result.message;
-                }
-
-            } catch (err) {
-                msgBox.style.color = "red";
-                msgBox.textContent = "An error occurred. Please try again later.";
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "Send Message";
-            }
-        });
-    </script>
+    <!-- Common Script -->
+    <script src="../js/app.js"></script>
 </body>
 </html>
