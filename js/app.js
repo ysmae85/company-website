@@ -113,7 +113,7 @@ function initContactForm() {
                           lang: isEnglish ? 'EN' : 'KO'
             };
 
-            const GAS_URL = 'https://script.google.com/macros/s/AKfycbzdqYV3PLiv3BZ8tT4j4eCDB_Pe7UXDGgO2UG52s3_YFIf-sqsyghAq_KtNPUCqeanZ/exec';
+            const GAS_URL = 'https://script.google.com/macros/s/AKfycbyXCRUQhln1mDCZ14yO4_fC__YCwTTWQYQvBjRkF4YyVj6BQfWX4lheZFDzImqnBDqW/exec';
 
             const response = await fetch(GAS_URL, {
                 method: 'POST',
