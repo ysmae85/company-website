@@ -3,56 +3,538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>(주)일정 - 회사소개</title>
-    <!-- 공통 CSS 연결 -->
+    <title>회사소개 | (주)일정</title>
+    <meta name="description" content="2006년 설립된 발전 플랜트 설비(CTCS, Debris Filter, GSC Blower PKG) 설계·제작·시운전 전문기업 (주)일정의 회사개요, 연혁, 조직, 인증 및 실적을 안내합니다.">
+    <meta name="keywords" content="(주)일정, ILJEONG, 회사소개, 연혁, 조직도, ISO 9001, ISO 14001, ISO 45001, CTCS, Debris Filter, GSC">
+
+    <!-- Open Graph (SNS 및 검색엔진 공유 최적화) -->
+    <!-- <meta property="og:type" content="website">
+    <meta property="og:title" content="회사소개 | (주)일정">
+    <meta property="og:description" content="발전 플랜트 CTCS, Debris Filter, GSC Blower PKG 엔지니어링 및 제작 전문기업 (주)일정입니다.">
+    <meta property="og:image" content="https://www.iljeong-eng.com/og-image.jpg">
+    <meta property="og:url" content="https://www.iljeong-eng.com/about.html"> -->
+
+    <!-- 다국어 SEO (hreflang) -->
+    <!-- <link rel="alternate" hreflang="ko" href="https://www.iljeong-eng.com/about.html">
+    <link rel="alternate" hreflang="en" href="https://www.iljeong-eng.com/en/about.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iljeong-eng.com/about.html"> -->
+
     <link rel="stylesheet" href="style.css">
-    <!-- 파비콘 연결 -->
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <style>
-        /* about.html 전용 스타일 */
-        .ceo-message {
-            background: #f7f9f8;
-            border-left: 4px solid #2e6f40;
-            padding: 20px;
+        .page-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(27, 67, 50, 0.9) 100%);
+            color: #ffffff;
+            padding: 64px 24px;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 8px 0 12px;
+        }
+        .page-banner p {
+            color: #cbd5e1;
+            font-size: 16px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .about-section {
+            margin-bottom: 48px;
+        }
+        .about-section:last-child {
+            margin-bottom: 0;
+        }
+        .about-section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+        .facility-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .info-table th,
+        .info-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .info-table th {
+            width: 30%;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        .philosophy-box {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
             margin-top: 20px;
-            font-style: italic;
+        }
+        .philosophy-box p {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .history-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-left: 2px solid var(--accent-color);
+            margin-left: 8px;
+        }
+        .history-item {
+            position: relative;
+            padding: 0 0 18px 24px;
+            display: flex;
+            gap: 20px;
+            align-items: baseline;
+        }
+        .history-item:last-child {
+            padding-bottom: 0;
+        }
+        .history-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+        .history-date {
+            font-weight: 800;
+            color: var(--tech-teal);
+            min-width: 82px;
+            font-size: 14px;
+        }
+        .history-desc {
+            font-size: 15px;
+            color: var(--text-main);
+        }
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .org-ceo {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .org-depts {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+        .org-dept {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--tech-teal);
+            border-radius: 8px;
+            padding: 16px 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .cert-card {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .cert-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            color: var(--primary-color);
+        }
+        .cert-card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .cert-meta {
+            font-size: 12px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .ref-table-wrap {
+            overflow-x: auto;
+        }
+        .ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .ref-table th,
+        .ref-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .ref-table th {
+            background-color: var(--bg-light);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .customer-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .customer-badge {
+            background-color: #f0fdfa;
+            border: 1px solid #99f6e4;
+            color: var(--primary-color);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        @media (max-width: 900px) {
+            .overview-grid,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+            .org-depts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .org-depts {
+                grid-template-columns: 1fr;
+            }
+            .history-item {
+                flex-direction: column;
+                gap: 4px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 상단 네비게이션 바 -->
-    <header>
-        <a href="index.html" class="logo">
-            <img src="logo.png" alt="(주)일정">
-        </a>
-        <nav>
-            <a href="business.html">사업분야</a>
-            <a href="about.html" class="active">회사소개</a>
-            <a href="contact.html">문의하기</a>
-            <a href="index.html" class="home-btn">Home</a>
-            <!-- 영문 회사소개 페이지로 이동 -->
-            <a href="en/about.html" style="font-weight: bold; color: #2e6f40; margin-left: 10px;">ENG</a>
-        </nav>
+    <!-- 상단 헤더 -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="(주)일정 홈으로 이동">
+                <img src="logo.png" alt="(주)일정">
+            </a>
+
+            <!-- 모바일 햄버거 버튼 -->
+            <button type="button" class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+                <a href="index.html">홈</a>
+                <a href="business.html">사업분야</a>
+                <a href="about.html" class="active">회사소개</a>
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn-contact-nav">기술·견적 문의</a>
+                    <a href="en/about.html" class="btn-lang" lang="en">ENG</a>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <!-- 본문 내용 -->
-    <div class="main-container">
-        <div class="content-card">
-            <h1>회사소개 (About Us)</h1>
-            
-            <div class="company-intro">
-                <p>안녕하십니까, (주)일정을 찾아주셔서 감사합니다.</p>
-                <p>저희 (주)일정은 발전소 및 산업 플랜트의 핵심 설비인 복수기와 열교환기의 성능을 극대화하는 자동 튜브 클리닝 시스템(CTCS) 및 이물질 제거기(Debris Filter) 분야에서 차별화된 기술력을 쌓아온 전문 엔지니어링 기업입니다.</p>
-                <p>플랜트 설비의 안정적인 가동과 에너지 효율 향상은 곧 국가 산업 경쟁력의 근간이라는 신념 아래, 완벽한 품질과 신속한 기술 지원으로 고객사의 설비 수명 연장과 운영 비용 절감에 기여하고 있습니다. 앞으로도 끊임없는 기술 혁신과 책임 있는 서비스로 신뢰받는 파트너가 되겠습니다.</p>
+    <main>
+        <!-- 서브 페이지 배너 -->
+        <section class="page-banner">
+            <span class="hero-badge">ABOUT ILJEONG CO., LTD.</span>
+            <h1>회사소개</h1>
+            <p>2006년 설립 이래 복수기 튜브 자동세정시스템(CTCS), 이물질 차단기(Debris Filter), GSC Blower PKG의 설계·제작·정비·시운전을 수행하는 플랜트 엔지니어링 기업입니다.</p>
+        </section>
+
+        <div class="main-container" style="max-width: 1120px;">
+            <article class="content-card">
+
+                <!-- 1. Company Introduce -->
+                <section class="about-section" id="overview">
+                    <h2 class="about-section-title">1. 기업 개요 (Company Introduce)</h2>
+                    <div class="overview-grid">
+                        <div class="facility-box">
+                            <img src="factory.jpg" alt="(주)일정 부산 본사 및 공장 전경">
+                        </div>
+                        <div>
+                            <table class="info-table">
+                                <tbody>
+                                    <tr>
+                                        <th>회사명</th>
+                                        <td>주식회사 일정 (IL JUNG Co., Ltd.)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>대표이사</th>
+                                        <td>이동진 (D.J. Lee)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>설립일</th>
+                                        <td>2006년 10월</td>
+                                    </tr>
+                                    <tr>
+                                        <th>주요 사업</th>
+                                        <td>두산에너빌리티 협력사로서 CTCS, Debris Filter, Gland Steam Condenser Blower PKG 설계·제작 및 정비·시운전</td>
+                                    </tr>
+                                    <tr>
+                                        <th>부지 면적</th>
+                                        <td>2,241㎡</td>
+                                    </tr>
+                                    <tr>
+                                        <th>본사 및 공장</th>
+                                        <td>부산광역시 강서구 미음산단로377번길 7</td>
+                                    </tr>
+                                    <tr>
+                                        <th>연락처</th>
+                                        <td>Tel: 051-831-2434<br>Email: sales@il-jung.co.kr</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="philosophy-box">
+                        <p>
+                            (주)일정은 세계 선도 제조사를 지향하며, 현재에 안주하지 않고 최고 품질·최고 서비스·최고 기술의 경영철학 아래 고객 맞춤형 최적 솔루션을 제공합니다.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 2. Company History -->
+                <section class="about-section" id="history">
+                    <h2 class="about-section-title">2. 주요 연혁 (Company History)</h2>
+                    <ul class="history-list">
+                        <li class="history-item">
+                            <span class="history-date">2024.12</span>
+                            <span class="history-desc">한국전력공사(KEPCO) CTCS / DF 유자격 공급업체 등록</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2023.12</span>
+                            <span class="history-desc">두산에너빌리티 Gland Steam Condenser Blower PKG 단가 계약 체결</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2023.05</span>
+                            <span class="history-desc">ISO 14001(환경경영) 및 ISO 45001(안전보건경영) 인증 취득</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2021.10</span>
+                            <span class="history-desc">발전소 정비 적격 인증 취득</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2021.05</span>
+                            <span class="history-desc">건설업 등록(면허) 취득</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2017.11</span>
+                            <span class="history-desc">ISO 9001 품질경영시스템 인증 취득</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2015.01</span>
+                            <span class="history-desc">기업부설연구소 인정</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2014.12</span>
+                            <span class="history-desc">벤처기업 인증</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2013.10</span>
+                            <span class="history-desc">공장 이전</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2008.02</span>
+                            <span class="history-desc">두산 원자력 'R' 등급 등록</span>
+                        </li>
+                        <li class="history-item">
+                            <span class="history-date">2006.10</span>
+                            <span class="history-desc">(주)일정 설립</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 3. Company Organization -->
+                <section class="about-section" id="organization">
+                    <h2 class="about-section-title">3. 조직 구성 (Company Organization)</h2>
+                    <div class="org-chart">
+                        <div class="org-ceo">대표이사 (CEO) : 이동진 (D.J. Lee)</div>
+                        <div class="org-depts">
+                            <div class="org-dept">관리 / 구매팀<br><span style="font-size:12px;font-weight:500;color:var(--text-muted);">Control / Procure</span></div>
+                            <div class="org-dept">설계팀<br><span style="font-size:12px;font-weight:500;color:var(--text-muted);">Design Dept.</span></div>
+                            <div class="org-dept">고객지원·생산팀<br><span style="font-size:12px;font-weight:500;color:var(--text-muted);">C/S &amp; Manufacturing</span></div>
+                            <div class="org-dept">연구소<br><span style="font-size:12px;font-weight:500;color:var(--text-muted);">Research Dept.</span></div>
+                            <div class="org-dept">품질관리팀<br><span style="font-size:12px;font-weight:500;color:var(--text-muted);">QC Dept.</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Quality Assurance -->
+                <section class="about-section" id="quality">
+                    <h2 class="about-section-title">4. 품질·환경·안전 인증 (Quality Assurance)</h2>
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <h3>ISO 9001:2015</h3>
+                            <p>품질경영시스템(산업기계·화력 및 원자력 발전 플랜트용 열교환기, 압력용기, TCS, 복수기 설계·개발·생산)</p>
+                            <div class="cert-meta">인증번호: Q 1529 | 유효기간: ~2026.11.08</div>
+                        </div>
+                        <div class="cert-card">
+                            <h3>ISO 14001:2015</h3>
+                            <p>환경경영시스템(산업·발전 플랜트용 열교환기, 압력용기, CTCS, 여과 시스템 설계·제작·정비)</p>
+                            <div class="cert-meta">인증번호: E 1529 | 유효기간: ~2026.06.24</div>
+                        </div>
+                        <div class="cert-card">
+                            <h3>ISO 45001:2018</h3>
+                            <p>안전보건경영시스템(산업·발전 플랜트용 열교환기, 압력용기, CTCS, 여과 시스템 설계·제작·정비)</p>
+                            <div class="cert-meta">인증번호: 0 1529 | 유효기간: ~2026.06.25</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Experience & Major Customers -->
+                <section class="about-section" id="experience">
+                    <h2 class="about-section-title">5. 주요 납품 실적 및 고객사 (Experience &amp; Major Customers)</h2>
+                    <p style="margin-top:0;color:var(--text-muted);font-size:15px;">
+                        국내외 화력·복합화력·원자력 발전소 및 제철·산업 플랜트에 다수의 CTCS, Debris Filter, GSC Blower PKG를 공급했습니다.
+                    </p>
+
+                    <div class="ref-table-wrap">
+                        <table class="ref-table">
+                            <thead>
+                                <tr>
+                                    <th>구분</th>
+                                    <th>대표 프로젝트</th>
+                                    <th>발주처 / 주계약사</th>
+                                    <th>설비 품목</th>
+                                    <th>납품 시기</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>신한울 1,2호기 원자력발전소</td>
+                                    <td>KHNP / 두산중공업</td>
+                                    <td>CTCS &amp; Debris Filter (2×1,400MW, 12 Set)</td>
+                                    <td>2015.08</td>
+                                </tr>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>삼척블루파워 / 고성그린파워</td>
+                                    <td>POSCO / KOEN / 두산</td>
+                                    <td>CTCS &amp; Debris Filter (각 8 Set)</td>
+                                    <td>2019.10 ~ 2022.03</td>
+                                </tr>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>한울 3&amp;4 / 한빛 3&amp;4 / 포스코 광양·포항</td>
+                                    <td>KHNP / POSCO / 두산</td>
+                                    <td>ESW Debris Filter, CTCS &amp; Debris Filter</td>
+                                    <td>2022.10 ~ 2024.07</td>
+                                </tr>
+                                <tr>
+                                    <td>CTCS / DF</td>
+                                    <td>송하우 1 / 아시우트 / 무아라 타와르</td>
+                                    <td>PVN / UEEPC / PJB / 두산</td>
+                                    <td>CTCS &amp; Debris Filter 패키지</td>
+                                    <td>2017.12 ~ 2018.10</td>
+                                </tr>
+                                <tr>
+                                    <td>GSC Blower PKG</td>
+                                    <td>타이바 / 카심(사우디), SYR2, 보령, 부천#1, 구미, 안동</td>
+                                    <td>SPPC / KOWEPO / KOMIPO / KOSPO / GS / 두산에너빌리티</td>
+                                    <td>Gland Steam Condenser Blower PKG</td>
+                                    <td>2024.03 ~ 2025.10</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="customer-badges" aria-label="주요 고객사">
+                        <span class="customer-badge">Doosan Enerbility</span>
+                        <span class="customer-badge">SK innovation</span>
+                        <span class="customer-badge">POSCO</span>
+                        <span class="customer-badge">KOSPO (한국남부발전)</span>
+                        <span class="customer-badge">KOSEP (한국남동발전)</span>
+                        <span class="customer-badge">KOMIPO (한국중부발전)</span>
+                        <span class="customer-badge">KOEN (한국남동·동서발전 계열)</span>
+                        <span class="customer-badge">EWP (한국동서발전)</span>
+                        <span class="customer-badge">KHNP (한국수력원자력)</span>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h2>(주)일정 | ILJEONG Co., Ltd.</h2>
+                <ul class="footer-info">
+                    <li>대표이사: 이동진 | 사업자등록번호: 606-86-00030</li>
+                    <li>본사 및 공장: 부산광역시 강서구 미음산단로377번길 7</li>
+                    <li>대표전화: 051-831-2434 | 이메일: sales@il-jung.co.kr</li>
+                </ul>
             </div>
-            
-            <div class="ceo-message">
-                "저희 (주)일정 임직원 일동은 최고 품질의 발전설비 솔루션을 제공하기 위해 현장에서 늘 구슬땀을 흘리고 있습니다. 고객과 함께 지속 가능한 미래를 그리는 동반자가 되겠습니다. 변함없는 성원과 관심을 부탁드립니다."
-                <p style="text-align: right; margin-top: 15px; margin-bottom: 0; font-weight: bold; font-style: normal;">- 임직원 일동 -</p>
+
+            <div class="footer-col">
+                <h3>빠른 메뉴</h3>
+                <ul class="footer-links">
+                    <li><a href="business.html">사업분야 (CTCS / DF / GSC)</a></li>
+                    <li><a href="about.html">회사소개 및 보유인증</a></li>
+                    <li><a href="contact.html">기술 및 견적 문의</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>글로벌 &amp; 자료실</h3>
+                <ul class="footer-links">
+                    <li><a href="en/index.html" lang="en">English Website</a></li>
+                    <!-- <li><a href="assets/ILJEONG_Company_Brochure.pdf" download>제품 카탈로그 (PDF)</a></li> -->
+                    <li><a href="privacy.html">개인정보처리방침</a></li>
+                </ul>
             </div>
         </div>
-    </div>
 
+        <div class="footer-bottom">
+            <span>&copy; 2026 ILJEONG Co., Ltd. All Rights Reserved.</span>
+            <span>Engineered for Power Plant Reliability.</span>
+        </div>
+    </footer>
+
+    <!-- 공통 스크립트 연결 -->
+    <script src="js/app.js"></script>
 </body>
 </html>
