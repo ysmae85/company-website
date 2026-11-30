@@ -3,78 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>(주)일정 - Home</title>
-    
-    <!-- ★ 상위 폴더에 있는 공통 CSS 연결 -->
-    <link rel="stylesheet" href="../style.css">
-    
-    <!-- ★ 상위 폴더에 있는 파비콘 연결 (필요시 사용) -->
-    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <title>ILJEONG Co., Ltd. | Power Plant CTCS &amp; Heat Exchanger Engineering</title>
+    <meta name="description" content="ILJEONG Co., Ltd. specializes in the design and manufacturing of Condenser Tube Cleaning Systems (CTCS), Debris Filters, and Gland Steam Condensers (GSC) for thermal/nuclear power plants and industrial facilities.">
+    <meta name="keywords" content="ILJEONG, CTCS, Condenser Tube Cleaning System, Debris Filter, GSC, Gland Steam Condenser, Power Plant Equipment, Heat Exchanger">
 
-    <style>
-        /* en/index.html 전용 스타일 */
-        .hero-image-box {
-            width: 100%;
-            height: 450px;
-            background-color: #e9f0ec;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: #52796f;
-            text-align: center;
-            border: 2px dashed #b7d5c4;
-            margin-bottom: 30px;
-        }
-        .hero-image-box h2 {
-            margin: 0 0 10px 0;
-            font-size: 24px;
-            color: #2e6f40;
-        }
-        .hero-image-box p {
-            margin: 0;
-            font-size: 14px;
-        }
-    </style>
+    <!-- Open Graph (SNS & Search Engine Optimization) -->
+    <!-- <meta property="og:type" content="website">
+    <meta property="og:title" content="ILJEONG Co., Ltd. - Global Power Plant Engineering Specialist">
+    <meta property="og:description" content="Providing CTCS, Debris Filter, and GSC solutions to maximize power plant thermal efficiency.">
+    <meta property="og:image" content="https://www.iljeong-eng.com/og-image.jpg">
+    <meta property="og:url" content="https://www.iljeong-eng.com/en/index.html">
+
+    <!-- Multilingual SEO (hreflang) -->
+    <!-- <link rel="alternate" hreflang="ko" href="https://www.iljeong-eng.com/index.html">
+    <link rel="alternate" hreflang="en" href="https://www.iljeong-eng.com/en/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iljeong-eng.com/index.html"> -->
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
 </head>
 <body>
 
-    <!-- 상단 네비게이션 바 -->
-    <header>
-        <!-- ★ 상위 폴더 기준의 로고 및 링크 설정 -->
-        <a href="index.html" class="logo">
-            <img src="../logo.png" alt="(주)일정">
-        </a>
+    <!-- Top Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Go to ILJEONG Home">
+                <img src="../logo.png" alt="ILJEONG Co., Ltd.">
+            </a>
 
-        <!-- 영문 메뉴 목록 -->
-        <nav>
-            <a href="business.html">Business</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="index.html" class="home-btn">Home</a>
-            
-            <!-- 국문 페이지로 돌아가는 언어 전환 버튼 -->
-            <a href="../index.html" style="font-weight: bold; color: #2e6f40; margin-left: 10px;">KOR</a>
-        </nav>
+            <!-- Mobile Hamburger Button -->
+            <button type="button" class="mobile-menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="business.html">Business</a>
+                <a href="about.html">About Us</a>
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn-contact-nav">Contact &amp; RFQ</a>
+                    <a href="../index.html" class="btn-lang" lang="ko">KOR</a>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <!-- 메인 화면 콘텐츠 -->
-    <div class="main-container">
-        
-        <!-- 회사 전경 사진 자리 -->
-        <div class="hero-image-box">
-            <h2>🏢 Company Building Photo Placeholder</h2>
-            <p>Real corporate building or landscape photos will be uploaded here later.</p>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-inner">
+                <span class="hero-badge">POWER PLANT &amp; THERMAL ENGINEERING</span>
+                <h1 class="hero-title">Optimal Engineering Solutions to Maximize<br>Power Plant Thermal Efficiency</h1>
+                <p class="hero-subtitle">
+                    Backed by proven design and manufacturing expertise in Condenser Tube Cleaning Systems (CTCS),
+                    Debris Filters, and GSC, ILJEONG Co., Ltd. ensures reliable operation and energy savings for power plants worldwide.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="contact.html" class="btn-primary">Project &amp; Technical Inquiry</a>
+                    <!--<a href="../assets/ILJEONG_Company_Brochure.pdf" download class="btn-outline">Download Brochure (PDF)</a>-->
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Engineering Metrics (KPI) -->
+        <section class="kpi-wrapper" aria-label="Key Engineering Metrics">
+            <div class="kpi-grid">
+                <div class="kpi-item">
+                    <span class="kpi-number">ASME / KS</span>
+                    <span class="kpi-label">International Design Code Compliance</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-number">99.5%</span>
+                    <span class="kpi-label">Condenser Heat Transfer Efficiency</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-number">24/7</span>
+                    <span class="kpi-label">Uninterrupted Online Cleaning Operation</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-number">ISO 9001</span>
+                    <span class="kpi-label">Quality Management Certified</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-number">ISO 14001</span>
+                    <span class="kpi-label">Environmental Management Certified</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-number">ISO 45001</span>
+                    <span class="kpi-label">Occupational Health &amp; Safety Certified</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Solutions Summary Section -->
+        <section class="section-container">
+            <div class="section-header">
+                <span class="section-tag">CORE SOLUTIONS</span>
+                <h2 class="section-title">Core Plant Equipment Lineup</h2>
+                <p class="section-desc">Custom-engineered systems designed to prevent heat exchanger performance degradation in thermal/nuclear power plants and heavy industrial facilities.</p>
+            </div>
+
+            <div class="solutions-grid">
+                <!-- Product 1: CTCS -->
+                <article class="solution-card">
+                    <span class="card-code">SYSTEM 01</span>
+                    <h3>Condenser Tube Cleaning System (CTCS)</h3>
+                    <p>Continuously removes scale and bio-fouling inside condenser tubes during operation by circulating sponge rubber balls, preventing vacuum loss and maximizing turbine output.</p>
+                    <ul class="spec-list">
+                        <li><span>Application</span><strong>Condensers &amp; Large Heat Exchangers</strong></li>
+                        <li><span>Operation</span><strong>PLC Fully Automatic Continuous / Intermittent</strong></li>
+                    </ul>
+                    <a href="business.html#ctcs" class="card-link">View Specifications →</a>
+                </article>
+
+                <!-- Product 2: Debris Filter -->
+                <article class="solution-card">
+                    <span class="card-code">SYSTEM 02</span>
+                    <h3>Debris Filter</h3>
+                    <p>Precisely filters shells, seaweed, and suspended solids entering seawater and freshwater cooling systems, preventing tube blockage and erosion damage at the source.</p>
+                    <ul class="spec-list">
+                        <li><span>Cleaning Method</span><strong>Differential Pressure Auto-Backwash</strong></li>
+                        <li><span>Materials</span><strong>Super Duplex / STS / Anti-Corrosion Coating</strong></li>
+                    </ul>
+                    <a href="business.html#debris-filter" class="card-link">View Specifications →</a>
+                </article>
+
+                <!-- Product 3: GSC -->
+                <article class="solution-card">
+                    <span class="card-code">SYSTEM 03</span>
+                    <h3>Gland Steam Condenser (GSC)</h3>
+                    <p>Recovers and condenses leakage steam from steam turbine gland seals to prevent thermal loss in the condensate system while maintaining a safe, clean operating environment.</p>
+                    <ul class="spec-list">
+                        <li><span>Design Code</span><strong>ASME Sec. VIII Div.1 / TEMA</strong></li>
+                        <li><span>Key Benefit</span><strong>Thermal Efficiency &amp; Steam Recovery</strong></li>
+                    </ul>
+                    <a href="business.html#gsc" class="card-link">View Specifications →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Common Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h2>ILJEONG Co., Ltd.</h2>
+                <ul class="footer-info">
+                    <li>CEO: Dong-jin Lee | Business Registration No.: 606-86-00030</li>
+                    <li>Headquarters &amp; Factory: 7, Mieumsandan-ro 377beon-gil, Gangseo-gu, Busan, Republic of Korea</li>
+                    <li>Tel: +82-51-831-2434 | Email: sales@il-jung.co.kr</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="business.html">Business (CTCS / DF / GSC)</a></li>
+                    <li><a href="about.html">About Us &amp; Certifications</a></li>
+                    <li><a href="contact.html">Contact &amp; RFQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Global &amp; Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html" lang="ko">Korean Website (국문)</a></li>
+                    <!-- <li><a href="../assets/ILJEONG_Company_Brochure.pdf" download>Product Catalog (PDF)</a></li> -->
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
         </div>
 
-        <!-- 환영 문구 및 소개 (영문) -->
-        <div class="content-card" style="text-align: center;">
-            <h1>Welcome to ILJEONG Co., Ltd.</h1>
-            <p>We are ILJEONG, a company that grows with our customers and prioritizes trust above all.</p>
+        <div class="footer-bottom">
+            <span>&copy; 2026 ILJEONG Co., Ltd. All Rights Reserved.</span>
+            <span>Engineered for Power Plant Reliability.</span>
         </div>
+    </footer>
 
-    </div>
-
+    <!-- Common Script -->
+    <script src="../js/app.js"></script>
 </body>
 </html>
